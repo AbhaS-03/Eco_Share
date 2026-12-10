@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Items - EcoShare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f8f4;
+            color: #333;
+        }
+
+        nav {
+            background-color: #245c3a;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #c8e6c9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .heading h2 {
+            color: #245c3a;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .upload-btn {
+            background-color: #287447;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .upload-btn:hover {
+            background-color: #1e5b36;
+        }
+
+        .empty-box {
+            background-color: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .empty-box h3 {
+            color: #245c3a;
+            margin-bottom: 12px;
+        }
+
+        .empty-box p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .heading {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">EcoShare</div>
+
+        <div>
+            <a href="owner_dashboard.html">Home</a>
+            <a href="my_items.html">My Items</a>
+            <a href="upload_item.html">Upload Item</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <div>
+                <h2>My Items</h2>
+                <p>Manage the items you have shared on EcoShare.</p>
+            </div>
+
+            <a href="upload_item.html" class="upload-btn">
+                + Upload New Item
+            </a>
+        </div>
+
+        <div class="empty-box">
+            <h3>No Items Uploaded Yet</h3>
+            <p>Your uploaded items will appear here.</p>
+
+            <a href="upload_item.html" class="upload-btn">
+                Upload Your First Item
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
