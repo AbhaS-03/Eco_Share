@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items - EcoShare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f8f4;
+            color: #333;
+        }
+
+        nav {
+            background-color: #245c3a;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #c8e6c9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            margin-bottom: 25px;
+        }
+
+        .heading h2 {
+            color: #245c3a;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .search-box {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .search-box input {
+            flex: 1;
+        }
+
+        .search-box select {
+            width: 190px;
+            background-color: white;
+        }
+
+        .search-box button {
+            padding: 11px 20px;
+            background-color: #287447;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background-color: #1e5b36;
+        }
+
+        .empty-box {
+            background-color: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .empty-box h3 {
+            color: #245c3a;
+            margin-bottom: 10px;
+        }
+
+        .empty-box p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">EcoShare</div>
+
+        <div>
+            <a href="renter_dashboard.html">Home</a>
+            <a href="browse_items.html">Browse Items</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <h2>Browse Items</h2>
+            <p>Find useful items shared by people around you.</p>
+        </div>
+
+        <form class="search-box" action="/browse-items" method="GET">
+
+            <input type="text" name="search"
+                   placeholder="Search for an item...">
+
+            <select name="category">
+                <option value="">All Categories</option>
+                <option value="Tools">Tools</option>
+                <option value="Sports">Sports Equipment</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div class="empty-box">
+            <h3>No Items Available</h3>
+            <p>Items shared by owners will appear here.</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
