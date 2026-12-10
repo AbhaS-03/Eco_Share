@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Dates - EcoShare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f8f4;
+            color: #333;
+        }
+
+        nav {
+            background-color: #245c3a;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #c8e6c9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 50px auto;
+        }
+
+        .form-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+        }
+
+        h2 {
+            color: #245c3a;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #287447;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1e5b36;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: #287447;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .form-box {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">EcoShare</div>
+
+        <div>
+            <a href="renter_dashboard.html">Home</a>
+            <a href="browse_items.html">Browse Items</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="form-box">
+
+            <h2>Select Rental Dates</h2>
+            <p class="description">
+                Choose the dates for which you want to rent this item.
+            </p>
+
+            <form action="/rent" method="POST">
+
+                <div class="form-group">
+                    <label for="from_date">From Date</label>
+                    <input type="date" id="from_date"
+                           name="from_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="to_date">To Date</label>
+                    <input type="date" id="to_date"
+                           name="to_date" required>
+                </div>
+
+                <button type="submit">Submit Rental Request</button>
+
+            </form>
+
+            <a href="browse_items.html" class="back-link">
+                ← Back to Browse Items
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+        const fromDate = document.getElementById("from_date");
+        const toDate = document.getElementById("to_date");
+
+        const today = new Date().toISOString().split("T")[0];
+
+        fromDate.min = today;
+        toDate.min = today;
+
+        fromDate.addEventListener("change", function () {
+            toDate.min = fromDate.value;
+
+            if (toDate.value && toDate.value < fromDate.value) {
+                toDate.value = "";
+            }
+        });
+    </script>
+
+</body>
+</html>
