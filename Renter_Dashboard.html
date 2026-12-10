@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renter Dashboard - EcoShare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f8f4;
+            color: #333;
+        }
+
+        nav {
+            background-color: #245c3a;
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #c8e6c9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 50px auto;
+        }
+
+        .welcome {
+            background-color: white;
+            padding: 35px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #245c3a;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            background-color: #287447;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+        }
+
+        .browse-btn:hover {
+            background-color: #1e5b36;
+        }
+
+        .section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .section h3 {
+            color: #245c3a;
+            margin-bottom: 12px;
+        }
+
+        .section p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">EcoShare</div>
+
+        <div>
+            <a href="renter_dashboard.html">Home</a>
+            <a href="browse_items.html">Browse Items</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h2>Welcome to EcoShare!</h2>
+
+            <p>
+                Find the items you need without purchasing them.
+                Browse items shared by other people and rent them
+                whenever you need.
+            </p>
+
+            <a href="browse_items.html" class="browse-btn">
+                Browse Available Items
+            </a>
+        </div>
+
+        <div class="section">
+            <h3>Explore Items</h3>
+            <p>
+                Available items will appear here when you browse
+                the EcoShare collection.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>
