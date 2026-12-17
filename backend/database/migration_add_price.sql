@@ -1,0 +1,2 @@
+USE ecoshare;
+ALTER TABLE items ADD COLUMN price_per_day DECIMAL(10,2) NOT NULL DEFAULT 1.00;
