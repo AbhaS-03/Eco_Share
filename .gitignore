@@ -1,0 +1,1 @@
+venv/\n__pycache__/\n*.pyc\nbackend/static/uploads/*\n!backend/static/uploads/.gitkeep\n
