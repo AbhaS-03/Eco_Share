@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoShare - Returned Items</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #333;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #267c49;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #267c49;
+        }
+
+        .logout {
+            background: #267c49;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 7px;
+        }
+
+        .main {
+            padding: 55px 8%;
+            min-height: 75vh;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #245e39;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .heading p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 45px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: #245e39;
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 18px;
+        }
+
+        .empty-state h2 {
+            color: #245e39;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #777;
+            line-height: 1.7;
+            max-width: 450px;
+            margin: 0 auto 25px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #267c49;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #195e35;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .main {
+                padding: 35px 5%;
+            }
+
+            .content-box {
+                padding: 25px 15px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🌿 EcoShare</div>
+
+        <div class="nav-links">
+            <a href="owner_dashboard.html">Home</a>
+            <a href="my_items.html">My Items</a>
+            <a href="upload_item.html">Upload Item</a>
+            <a href="returned_items.html" class="active">Returns</a>
+            <a href="login.html" class="logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main">
+
+        <div class="heading">
+            <h1>Returned Items 📦</h1>
+            <p>Manage items returned by renters and inspect their condition.</p>
+        </div>
+
+        <div class="content-box">
+
+            <h2 class="section-title">Return Requests</h2>
+
+            <div class="empty-state">
+
+                <div class="empty-icon">📭</div>
+
+                <h2>No Returned Items Yet</h2>
+
+                <p>
+                    When renters submit their return requests,
+                    their items will appear here.
+
+                    You can inspect returned items, accept them
+                    or report any damage.
+                </p>
+
+                <a href="owner_dashboard.html" class="back-btn">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 EcoShare | Share Resources, Save Earth 🌍
+    </footer>
+
+</body>
+</html>
