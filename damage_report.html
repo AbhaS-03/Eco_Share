@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoShare - Damage Report</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #333;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #267c49;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #267c49;
+        }
+
+        .logout {
+            background: #267c49;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 7px;
+        }
+
+        .main {
+            padding: 50px 8%;
+            min-height: 80vh;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #245e39;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .report-box {
+            background: white;
+            padding: 40px;
+            max-width: 700px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .report-box h2 {
+            color: #245e39;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #267c49;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #267c49;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #195e35;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #267c49;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .main {
+                padding: 35px 5%;
+            }
+
+            .report-box {
+                padding: 25px 20px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   
+<nav>
+    <div class="logo">EcoShare</div>
+
+    <div>
+        <a href="Owner_Dashboard.html">Home</a>
+        <a href="My_Items.html">My Items</a>
+        <a href="upload_item.html">Upload Item</a>
+        <a href="returned_items.html">Returns</a>
+        <a href="Login.html" class="logout">Logout</a>
+    </div>
+</nav>
+
+
+    <main class="main">
+
+        <div class="heading">
+            <h1>Damage Report 📋</h1>
+            <p>Report any damage found during item inspection.</p>
+        </div>
+
+        <div class="report-box">
+
+            <h2>Submit Damage Details</h2>
+
+            <form id="damageForm">
+
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName"
+                        placeholder="Enter item name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="renterName">Renter Name</label>
+                    <input type="text" id="renterName"
+                        placeholder="Enter renter name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="damageType">Type of Damage</label>
+
+                    <select id="damageType" required>
+                        <option value="">Select damage type</option>
+                        <option>Broken</option>
+                        <option>Cracked</option>
+                        <option>Missing Parts</option>
+                        <option>Not Working</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Damage Description</label>
+
+                    <textarea id="description"
+                        placeholder="Describe the damage in detail..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="repairDetails">Estimated Repair Amount (₹)</label>
+
+                    <input type="number" id="repairDetails"
+                        min="0" step="0.01"
+                        placeholder="Enter estimated amount" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Damage Report
+                </button>
+
+            </form>
+
+            <a href="returned_items.html" class="back-btn">
+                ← Back to Returned Items
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 EcoShare | Share Resources, Save Earth 🌍
+    </footer>
+
+    <script>
+        document.getElementById("damageForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            alert(
+                "Damage Report Submitted Successfully!\n\n" +
+                "The renter can now review the damage report."
+            );
+
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
