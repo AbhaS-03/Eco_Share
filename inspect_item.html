@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoShare - Inspect Item</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #333;
+        }
+
+        .navbar {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            color: #267c49;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: #267c49;
+        }
+
+        .logout {
+            background: #267c49;
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 7px;
+        }
+
+        .main {
+            padding: 50px 8%;
+            min-height: 80vh;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #245e39;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #777;
+        }
+
+        .inspect-box {
+            background: white;
+            padding: 40px;
+            max-width: 650px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .inspect-box h2 {
+            color: #245e39;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #444;
+        }
+
+        .options {
+            display: flex;
+            gap: 25px;
+        }
+
+        .options label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: #267c49;
+            width: 17px;
+            height: 17px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button, .report-btn {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .save-btn {
+            background: #267c49;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #195e35;
+        }
+
+        .report-btn {
+            background: #fff0e6;
+            color: #b45b25;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #267c49;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .main {
+                padding: 35px 5%;
+            }
+
+            .inspect-box {
+                padding: 25px 20px;
+            }
+
+            .heading h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🌿 EcoShare</div>
+
+        <div class="nav-links">
+            <a href="owner_dashboard.html">Home</a>
+            <a href="my_items.html">My Items</a>
+            <a href="upload_item.html">Upload Item</a>
+            <a href="returned_items.html">Returns</a>
+            <a href="login.html" class="logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="main">
+
+        <div class="heading">
+            <h1>Inspect Returned Item 📦</h1>
+            <p>Confirm the return and update payment information.</p>
+        </div>
+
+        <div class="inspect-box">
+
+            <h2>Return Information</h2>
+
+            <form id="inspectForm">
+
+                <div class="form-group">
+                    <label>Item Condition</label>
+                    <p style="color:#267c49;">
+                        ✓ Item accepted without damage
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label>Deposit Returned?</label>
+
+                    <div class="options">
+                        <label>
+                            <input type="radio" name="deposit"
+                                value="Yes" required> Yes
+                        </label>
+
+                        <label>
+                            <input type="radio" name="deposit"
+                                value="No"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Received?</label>
+
+                    <div class="options">
+                        <label>
+                            <input type="radio" name="payment"
+                                value="Yes" required> Yes
+                        </label>
+
+                        <label>
+                            <input type="radio" name="payment"
+                                value="No"> No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="save-btn">
+                        Save Details
+                    </button>
+
+                    <a href="damage_report.html" class="report-btn">
+                        Report Damage
+                    </a>
+                </div>
+
+            </form>
+
+            <a href="returned_items.html" class="back-btn">
+                ← Back to Returned Items
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 EcoShare | Share Resources, Save Earth 🌍
+    </footer>
+
+    <script>
+        document.getElementById("inspectForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const deposit = document.querySelector(
+                'input[name="deposit"]:checked'
+            ).value;
+
+            const payment = document.querySelector(
+                'input[name="payment"]:checked'
+            ).value;
+
+            alert(
+                "Return Details Saved!\n\n" +
+                "Deposit Returned: " + deposit +
+                "\nPayment Received: " + payment
+            );
+        });
+    </script>
+
+</body>
+</html>
