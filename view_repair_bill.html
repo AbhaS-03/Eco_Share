@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair Bill - EcoShare</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #333;
+        }
+
+        nav {
+            background: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            color: #267c49;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            margin-left: 22px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #267c49;
+        }
+
+        .logout {
+            background: #267c49;
+            color: white;
+            padding: 9px 16px;
+            border-radius: 5px;
+        }
+
+        main {
+            padding: 50px 8%;
+        }
+
+        h1 {
+            color: #245e39;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .bill-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            max-width: 750px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 15px;
+            color: #777;
+        }
+
+        .empty-state h2 {
+            color: #245e39;
+            margin-bottom: 12px;
+        }
+
+        .bill-details {
+            margin-top: 15px;
+        }
+
+        .detail {
+            margin-bottom: 18px;
+        }
+
+        .detail label {
+            display: block;
+            font-weight: bold;
+            color: #245e39;
+            margin-bottom: 6px;
+        }
+
+        .detail p {
+            background: #f4f8f4;
+            padding: 12px;
+            border-radius: 5px;
+        }
+
+        .amount {
+            font-size: 22px;
+            font-weight: bold;
+            color: #267c49;
+        }
+
+        .pay-btn {
+            background: #267c49;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .pay-btn:hover {
+            background: #1d6339;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+            }
+
+            main {
+                padding: 30px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">EcoShare</div>
+
+        <div>
+            <a href="Renter_Dashboard.html">Home</a>
+            <a href="browes_items.html">Browse Items</a>
+            <a href="my_returns.html">My Returns</a>
+            <a href="Login.html" class="logout">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Repair Bill</h1>
+        <p class="description">
+            View the repair bill shared by the owner for your returned item.
+        </p>
+
+        <div class="bill-box">
+
+            <div class="empty-state">
+                <h2>No Repair Bill Available</h2>
+                <p>
+                    A repair bill will appear here after you accept
+                    the damage report submitted by the owner.
+                </p>
+            </div>
+
+            <!-- Repair bill details will be loaded here -->
+
+            <!--
+            <div class="bill-details">
+
+                <div class="detail">
+                    <label>Item Name</label>
+                    <p>Item name from database</p>
+                </div>
+
+                <div class="detail">
+                    <label>Repair Description</label>
+                    <p>Repair details from database</p>
+                </div>
+
+                <div class="detail">
+                    <label>Repair Amount</label>
+                    <p class="amount">₹ Amount from database</p>
+                </div>
+
+                <button class="pay-btn">Pay Now</button>
+
+            </div>
+            -->
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 EcoShare. Share More, Waste Less.
+    </footer>
+
+</body>
+</html>
