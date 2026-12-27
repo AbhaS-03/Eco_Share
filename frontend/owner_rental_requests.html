@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Requests - Eco Share</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #245c43;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #e97828;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .rental-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .detail {
+            background: #f5f8f5;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .detail strong {
+            display: block;
+            color: #245c43;
+            margin-bottom: 6px;
+        }
+
+        .total {
+            color: #e97828;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 5px;
+            background: #fff0d6;
+            color: #996000;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .accept {
+            background: #24834d;
+        }
+
+        .reject {
+            background: #d94343;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Rental Requests</h1>
+        <p>View and manage rental requests from renters.</p>
+
+        <a href="{{ url_for('owner_dashboard') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+
+        {% if rentals %}
+
+        {% for rental in rentals %}
+
+        <div class="rental-card">
+
+            <h2>{{ rental.item_name }}</h2>
+
+            <p>
+                Rental ID: #{{ rental.rental_id }}
+            </p>
+
+            <span class="status">
+                {{ rental.status }}
+            </span>
+
+            <h3>Product Details</h3>
+
+            <div class="details">
+
+                <div class="detail">
+                    <strong>Product ID</strong>
+                    {{ rental.item_id }}
+                </div>
+
+                <div class="detail">
+                    <strong>Product Name</strong>
+                    {{ rental.item_name }}
+                </div>
+
+                <div class="detail">
+                    <strong>Price Per Day</strong>
+                    ₹{{ "%.2f"|format(rental.price_per_day) }}
+                </div>
+
+            </div>
+
+            <h3>Renter Details</h3>
+
+            <div class="details">
+
+                <div class="detail">
+                    <strong>Renter Name</strong>
+                    {{ rental.renter_name }}
+                </div>
+
+                <div class="detail">
+                    <strong>Renter Email</strong>
+                    {{ rental.renter_email }}
+                </div>
+
+            </div>
+
+            <h3>Rental Details</h3>
+
+            <div class="details">
+
+                <div class="detail">
+                    <strong>From Date</strong>
+                    {{ rental.from_date }}
+                </div>
+
+                <div class="detail">
+                    <strong>To Date</strong>
+                    {{ rental.to_date }}
+                </div>
+
+                <div class="detail">
+                    <strong>Total Days</strong>
+                    {{ rental.total_days }}
+                </div>
+
+                <div class="detail">
+                    <strong>Total Price</strong>
+                    <span class="total">
+                        ₹{{ "%.2f"|format(rental.total_price) }}
+                    </span>
+                </div>
+
+            </div>
+
+            {% if rental.status == 'Pending' %}
+
+            <div class="actions">
+
+                <form method="POST" action="{{ url_for('update_rental_request',
+                      rental_id=rental.rental_id,
+                      action='accept') }}">
+
+                    <button type="submit" class="accept">
+                        Accept Request
+                    </button>
+
+                </form>
+
+                <form method="POST" action="{{ url_for('update_rental_request',
+                      rental_id=rental.rental_id,
+                      action='reject') }}">
+
+                    <button type="submit" class="reject">
+                        Reject Request
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+            {% if rental.status == 'Accepted' %}
+            <div class="actions">
+                <a class="back-btn" href="{{ url_for('owner_delivery_for_rental', rental_id=rental.rental_id) }}">Delivery</a>
+                <a class="back-btn" href="{{ url_for('owner_return_for_rental', rental_id=rental.rental_id) }}">Returned item</a>
+                <a class="back-btn" href="{{ url_for('owner_inspection_for_rental', rental_id=rental.rental_id) }}">Inspect item</a>
+                <a class="back-btn" href="{{ url_for('owner_complaint_for_rental', rental_id=rental.rental_id) }}">Damage complaint</a>
+                <a class="back-btn" href="{{ url_for('owner_bill_for_rental', rental_id=rental.rental_id) }}">Damage bill</a>
+                <a class="back-btn" href="{{ url_for('owner_payment_for_rental', rental_id=rental.rental_id) }}">Payment status</a>
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <div class="empty">
+            <h2>No Rental Requests Yet</h2>
+            <p>When renters request your products, their details will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
